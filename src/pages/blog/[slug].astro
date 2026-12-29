@@ -1,0 +1,50 @@
+---
+import { render } from "astro:content";
+import { getPosts, postDate, postTopics, postUrl, readingMinutes, topicUrl, type Post } from "../../blog";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, index) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[index - 1], older: posts[index + 1] },
+  }));
+}
+
+const { post, newer, older } = Astro.props as { post: Post; newer?: Post; older?: Post };
+const { Content, headings } = await render(post);
+const { title, summary, project, draft, demoUrl, repoUrl } = post.data;
+---
+<BaseLayout title={`${title}｜汪岱原`} description={summary} type="article" draft={draft}>
+  <article class="reading page-intro post">
+    <header class="post-header">
+      <a class="back-link" href="/blog/">← 工程文章</a>
+      <p class="byline"><span>{project.join(" 与 ")}</span> <span class="post-timing"><time datetime={postDate(post)}>{postDate(post)}</time> · 约 {readingMinutes(post)} 分钟读完{draft && " · 草稿"}</span></p>
+      <h1>{title}</h1>
+      <p class="lead">{summary}</p>
+      <nav class="topics" aria-label="文章主题">
+        {postTopics(post).map(({ id, label }) => <a href={topicUrl(id)}>{label}</a>)}
+      </nav>
+    </header>
+    {headings.some((heading) => heading.depth === 2) && (
+      <nav class="toc" aria-label="文章目录">
+        <strong>目录</strong>
+        <ul>{headings.filter(({ depth }) => depth === 2).map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}</ul>
+      </nav>
+    )}
+    <div class="prose"><Content /></div>
+    {(demoUrl || repoUrl) && (
+      <aside class="post-resources">
+        <h2>继续核查</h2>
+        {demoUrl && <a href={demoUrl}>打开回放 ↗</a>}
+        {repoUrl && <a href={repoUrl}>查看源码 ↗</a>}
+      </aside>
+    )}
+    {(newer || older) && (
+      <nav class="post-neighbors" aria-label="相邻文章">
+        {newer && <a href={postUrl(newer)}>上一篇 · {newer.data.title}</a>}
+        {older && <a href={postUrl(older)}>下一篇 · {older.data.title}</a>}
+      </nav>
+    )}
+  </article>
+</BaseLayout>

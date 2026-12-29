@@ -1,0 +1,31 @@
+---
+import { blogTopics, postTopics, topicUrl, type Post } from "../blog";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PostCard from "./PostCard.astro";
+
+const { posts, current } = Astro.props as { posts: Post[]; current?: string };
+const topics = blogTopics(posts);
+const selected = topics.find((topic) => topic.id === current);
+const projects = topics.filter(({ id }) => id.startsWith("project-"));
+const filtered = current ? posts.filter((post) => postTopics(post).some(({ id }) => id === current)) : posts;
+const description = "围绕 AI Agent 评测、执行与验证的工程复盘。";
+---
+<BaseLayout title={`${selected?.label ?? "工程文章"}｜汪岱原`} description={description}>
+  <section class="reading page-intro">
+    <h1>{selected?.label ?? "工程文章"}</h1>
+    <p class="lead">{description}</p>
+    {posts.length > 0 ? (
+      <>
+        <nav class="topics" aria-label="按项目筛选">
+          <a href="/blog/" aria-current={!current ? "page" : undefined}>全部</a>
+          {projects.map((topic) => (
+            <a href={topicUrl(topic.id)} aria-current={current === topic.id ? "page" : undefined}>{topic.label}</a>
+          ))}
+        </nav>
+        <ul class="post-list" role="list">{filtered.map((post) => <PostCard post={post} />)}</ul>
+      </>
+    ) : (
+      <p class="empty-state">暂时没有公开文章。<a href="/rss.xml">订阅 RSS</a>可接收后续更新。</p>
+    )}
+  </section>
+</BaseLayout>

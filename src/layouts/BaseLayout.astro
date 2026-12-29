@@ -1,0 +1,62 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  type?: "website" | "article";
+  draft?: boolean;
+}
+
+const { title, description, type = "website", draft = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const shareImage = new URL("/assets/share.png", Astro.site);
+const updated = new Date().toISOString().slice(0, 10);
+const github = "https://github.com/lazy0622";
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {draft && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content={type} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:alt" content="汪岱原的 AI 应用与 Agent 研发作品集" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="汪岱原的工程文章" href="/rss.xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳至主要内容</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="wordmark" href="/">汪岱原</a>
+        <nav aria-label="站点导航">
+          <a href="/#projects">项目</a>
+          <a href="/blog/" aria-current={Astro.url.pathname.startsWith("/blog/") ? "true" : undefined}>文章</a>
+          <a href="/#experience">经历</a>
+          <a href="/#contact">联系</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <span>汪岱原 · lazy0622.me</span>
+        <div>
+          <a href={github}>GitHub</a>
+          <a href="/rss.xml">RSS</a>
+          <span>最后更新 <time datetime={updated}>{updated}</time></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

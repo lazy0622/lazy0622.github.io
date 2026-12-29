@@ -1,0 +1,12 @@
+---
+import { blogTopics, getPosts, type Post } from "../../../blog";
+import BlogList from "../../../components/BlogList.astro";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return blogTopics(posts).map(({ id }) => ({ params: { topic: id }, props: { posts } }));
+}
+
+const { posts } = Astro.props as { posts: Post[] };
+---
+<BlogList posts={posts} current={Astro.params.topic} />

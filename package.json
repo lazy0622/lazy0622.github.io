@@ -1,0 +1,32 @@
+{
+  "name": "lazy0622.github.io",
+  "version": "1.0.0",
+  "description": "面向 AI 应用开发与 Agent 研发岗位的静态作品集。",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "new-post": "node scripts/new-post.mjs",
+    "check": "astro check && python scripts/check_numbers.py --source && astro build && python scripts/check_numbers.py"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lazy0622/lazy0622.github.io.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/lazy0622/lazy0622.github.io/issues"
+  },
+  "homepage": "https://github.com/lazy0622/lazy0622.github.io#readme",
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "astro": "^7.5.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  }
+}

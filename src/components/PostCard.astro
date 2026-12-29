@@ -1,0 +1,10 @@
+---
+import { postDate, postUrl, readingMinutes, type Post } from "../blog";
+
+const { post } = Astro.props as { post: Post };
+---
+<li class="post-card">
+  <p class="byline"><span>{post.data.project.join(" 与 ")}</span> <span class="post-timing"><time datetime={postDate(post)}>{postDate(post)}</time> · 约 {readingMinutes(post)} 分钟读完{post.data.draft && " · 草稿"}</span></p>
+  <h3><a href={postUrl(post)}>{post.data.title}</a></h3>
+  <p>{post.data.summary}</p>
+</li>

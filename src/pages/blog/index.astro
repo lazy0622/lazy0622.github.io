@@ -1,0 +1,7 @@
+---
+import { getPosts } from "../../blog";
+import BlogList from "../../components/BlogList.astro";
+
+const posts = await getPosts();
+---
+<BlogList posts={posts} />
